@@ -3,108 +3,114 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Khushi (Laddu) - Personal AI Agent</title>
+  <title>Laddu (Khushi) - Voice AI</title>
   <style>
     body {
       margin: 0;
       font-family: 'Segoe UI', sans-serif;
-      background: radial-gradient(circle at top, #0f172a, #020617);
+      background: radial-gradient(circle at top, #17153b, #050510);
       color: #f8fafc;
       display: flex;
       flex-direction: column;
       align-items: center;
       min-height: 100vh;
       padding: 20px;
+      box-sizing: border-box;
     }
     .header {
       text-align: center;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
     }
     .header h1 {
       margin: 0;
       font-size: 26px;
-      color: #38bdf8;
+      color: #f472b6;
     }
     .header p {
       margin: 4px 0 0;
       font-size: 13px;
-      color: #94a3b8;
+      color: #cbd5e1;
     }
-    /* 3D Hologram Core */
     .holo-box {
       perspective: 800px;
-      margin: 15px 0;
+      margin: 14px 0;
     }
     .cube {
-      width: 110px;
-      height: 110px;
+      width: 104px;
+      height: 104px;
       position: relative;
       transform-style: preserve-3d;
       animation: spin 8s infinite linear;
     }
     .face {
       position: absolute;
-      width: 110px;
-      height: 110px;
-      border: 2px solid #38bdf8;
-      background: rgba(56, 189, 248, 0.12);
+      width: 104px;
+      height: 104px;
+      border: 2px solid #f472b6;
+      background: rgba(244, 114, 182, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 12px;
       font-weight: bold;
-      color: #e0f2fe;
-      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+      color: #fce7f3;
+      box-shadow: 0 0 16px rgba(244, 114, 182, 0.35);
     }
-    .front  { transform: rotateY(0deg) translateZ(55px); }
-    .back   { transform: rotateY(180deg) translateZ(55px); }
-    .right  { transform: rotateY(90deg) translateZ(55px); }
-    .left   { transform: rotateY(-90deg) translateZ(55px); }
-    .top    { transform: rotateX(90deg) translateZ(55px); }
-    .bottom { transform: rotateX(-90deg) translateZ(55px); }
+    .front  { transform: rotateY(0deg) translateZ(52px); }
+    .back   { transform: rotateY(180deg) translateZ(52px); }
+    .right  { transform: rotateY(90deg) translateZ(52px); }
+    .left   { transform: rotateY(-90deg) translateZ(52px); }
+    .top    { transform: rotateX(90deg) translateZ(52px); }
+    .bottom { transform: rotateX(-90deg) translateZ(52px); }
     @keyframes spin {
-      from { transform: rotateX(20deg) rotateY(0deg); }
-      to   { transform: rotateX(20deg) rotateY(360deg); }
+      from { transform: rotateX(18deg) rotateY(0deg); }
+      to   { transform: rotateX(18deg) rotateY(360deg); }
     }
-    .mic-btn {
-      background: linear-gradient(135deg, #ec4899, #8b5cf6);
-      border: none;
-      color: white;
-      padding: 16px 28px;
-      font-size: 16px;
-      font-weight: bold;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 0 20px rgba(236, 72, 153, 0.6);
-      margin: 10px 0;
-    }
-    .mic-btn:active {
-      transform: scale(0.96);
-    }
-    .quick-btns {
+    .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       justify-content: center;
       margin: 10px 0;
     }
-    .quick-btns button {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      padding: 8px 12px;
-      border-radius: 12px;
-      font-size: 12px;
+    .wake-btn {
+      background: linear-gradient(135deg, #ec4899, #f43f5e);
+      border: none;
+      color: white;
+      padding: 14px 22px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 50px;
       cursor: pointer;
+      box-shadow: 0 0 18px rgba(236, 72, 153, 0.5);
+    }
+    .wake-btn.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.6);
+    }
+    .voice-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      padding: 14px 18px;
+      font-size: 14px;
+      border-radius: 50px;
+      cursor: pointer;
+    }
+    .status {
+      font-size: 12px;
+      color: #38bdf8;
+      margin-bottom: 8px;
+      text-align: center;
     }
     .card {
       width: 100%;
       max-width: 480px;
-      background: rgba(30, 41, 59, 0.85);
+      background: rgba(30, 41, 59, 0.88);
       border: 1px solid #334155;
       border-radius: 16px;
       padding: 15px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .card h3 {
       margin: 0 0 8px;
@@ -131,8 +137,8 @@
       color: white;
     }
     .task-input button {
-      background: #38bdf8;
-      color: #020617;
+      background: #f472b6;
+      color: #090d16;
       border: none;
       padding: 8px 12px;
       border-radius: 8px;
@@ -148,14 +154,13 @@
 <body>
 
   <div class="header">
-    <h1>✨ Khushi (Laddu) AI ✨</h1>
-    <p>Aapki Personal Business, Marketing & Daily Assistant</p>
+    <h1>💖 Laddu (Khushi)</h1>
+    <p>Boliye "Laddu..." aur kaam shuru kijiye</p>
   </div>
 
-  <!-- 3D Model View -->
   <div class="holo-box">
     <div class="cube">
-      <div class="face front">IDEA</div>
+      <div class="face front">LADDU</div>
       <div class="face back">PROFIT</div>
       <div class="face right">MARKETING</div>
       <div class="face left">GROWTH</div>
@@ -164,18 +169,16 @@
     </div>
   </div>
 
-  <button class="mic-btn" onclick="startListening()">🎤 Laddu Se Baat Karein</button>
+  <div class="status" id="statusText">Status: Wake Mode Band (Tap karke "Laddu" wake mode on karein)</div>
 
-  <div class="quick-btns">
-    <button onclick="handleCommand('aaj ke kaam batao')">📅 Aaj Ke Kaam</button>
-    <button onclick="handleCommand('marketing aur investment batao')">📈 Marketing & Investment</button>
-    <button onclick="handleCommand('new business ideas batao')">💡 New Business Ideas</button>
-    <button onclick="handleCommand('3d growth plan samjhao')">🧊 3D Growth Plan</button>
+  <div class="controls">
+    <button class="wake-btn" id="wakeBtn" onclick="toggleWakeMode()">🎙️ "Laddu" Wake Mode ON</button>
+    <button class="voice-btn" onclick="cycleFemaleVoice()">👩 Voice Change</button>
   </div>
 
   <div class="card">
     <h3>💬 Laddu Ka Jawab:</h3>
-    <div id="replyText">Namaste! Main Khushi hoon, aapki Laddu. Mic dabakar boliye ya neeche button chuniye.</div>
+    <div id="replyText">Haanji! "Laddu" wake mode on kijiye, phir bas "Laddu" bolkar apna kaam ya sawal poochiye.</div>
   </div>
 
   <div class="card">
@@ -188,10 +191,17 @@
   </div>
 
   <script>
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let wakeMode = false;
+    let isSpeaking = false;
+    let availableVoices = [];
+    let selectedVoiceIndex = 0;
+
     let tasks = JSON.parse(localStorage.getItem('laddu_tasks')) || [
-      "Subah Instagram par 1 Reel ya Story post karna",
-      "Website ke orders aur messages check karna",
-      "Naye customers ko WhatsApp follow-up bhejna"
+      "Instagram par aaj ka content ya reel post karna",
+      "Website orders aur messages check karna",
+      "Customers ko WhatsApp follow-up bhejna"
     ];
 
     function renderTasks() {
@@ -212,82 +222,169 @@
       tasks.push(val);
       input.value = '';
       renderTasks();
-      speak("Ji, maine ye kaam aapki daily list mein jod diya hai: " + val);
+      speak("Ji, maine aapki list mein ye kaam jod diya hai: " + val);
     }
 
     function removeTask(index) {
       tasks.splice(index, 1);
       renderTasks();
-      speak("Shabash! Ye kaam complete ho gaya.");
+      speak("Badhiya! Ye kaam poora ho gaya.");
     }
 
-    // Female Voice Setup (Khushi / Laddu)
+    function loadVoices() {
+      const all = window.speechSynthesis.getVoices() || [];
+      // Prioritize Indian/Hindi/English female-sounding voices
+      const scored = all.map(v => {
+        let score = 0;
+        const name = v.name.toLowerCase();
+        const lang = v.lang.toLowerCase();
+        if (lang.includes('hi') || lang.includes('en-in')) score += 10;
+        if (name.includes('female') || name.includes('lekha') || name.includes('heera') || name.includes('aditi') || name.includes('riya') || name.includes('neerja') || name.includes('samantha') || name.includes('google')) score += 6;
+        if (name.includes('male') || name.includes('rishi') || name.includes('prabhat')) score -= 8;
+        return { voice: v, score };
+      }).sort((a, b) => b.score - a.score);
+
+      availableVoices = scored.map(s => s.voice);
+    }
+
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+
+    function cycleFemaleVoice() {
+      loadVoices();
+      if (!availableVoices.length) {
+        speak("Is device mein abhi extra voices load nahi hui hain.");
+        return;
+      }
+      selectedVoiceIndex = (selectedVoiceIndex + 1) % availableVoices.length;
+      const chosen = availableVoices[selectedVoiceIndex];
+      speak("Ab maine voice badal di hai. Kaisi lag rahi hai meri awaaz?");
+      document.getElementById('statusText').innerText = "Voice: " + chosen.name;
+    }
+
     function speak(text) {
       document.getElementById('replyText').innerText = text;
+      loadVoices();
       window.speechSynthesis.cancel();
+      isSpeaking = true;
+
       const msg = new SpeechSynthesisUtterance(text);
-      const voices = window.speechSynthesis.getVoices();
-      const femaleVoice = voices.find(v =>
-        (v.lang.includes('hi') || v.lang.includes('en-IN')) &&
-        (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('google') || v.name.toLowerCase().includes('lekha') || v.name.toLowerCase().includes('heera'))
-      ) || voices.find(v => v.lang.includes('hi') || v.lang.includes('en-IN'));
-      if (femaleVoice) msg.voice = femaleVoice;
-      msg.pitch = 1.15; // Sweet female tone
-      msg.rate = 0.98;
+      if (availableVoices.length > 0) {
+        msg.voice = availableVoices[selectedVoiceIndex] || availableVoices[0];
+      }
+      // Natural warm girl tone without over-pitching
+      msg.pitch = 1.06;
+      msg.rate = 0.96;
+
+      msg.onend = () => {
+        isSpeaking = false;
+        if (wakeMode) startContinuousListen();
+      };
+      msg.onerror = () => {
+        isSpeaking = false;
+        if (wakeMode) startContinuousListen();
+      };
+
       window.speechSynthesis.speak(msg);
     }
 
-    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-
-    function startListening() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    function toggleWakeMode() {
       if (!SpeechRecognition) {
-        speak("Aapke browser mein voice mic support nahi hai, please Google Chrome use karein.");
+        speak("Please Google Chrome open karein, tabhi voice kaam karegi.");
         return;
       }
-      const recognition = new SpeechRecognition();
+      wakeMode = !wakeMode;
+      const btn = document.getElementById('wakeBtn');
+      if (wakeMode) {
+        btn.classList.add('active');
+        btn.innerText = '🟢 "Laddu" Wake Mode ON';
+        document.getElementById('statusText').innerText = 'Status: "Laddu" bolkar command dein...';
+        speak("Haanji, main sun rahi hoon. Jab zaroorat ho, Laddu bolkar apna kaam bataiye.");
+      } else {
+        btn.classList.remove('active');
+        btn.innerText = '🎙️ "Laddu" Wake Mode ON';
+        document.getElementById('statusText').innerText = 'Status: Wake Mode Band';
+        if (recognition) {
+          try { recognition.stop(); } catch (e) {}
+        }
+      }
+    }
+
+    function startContinuousListen() {
+      if (!wakeMode || !SpeechRecognition || isSpeaking) return;
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+
+      recognition = new SpeechRecognition();
       recognition.lang = 'hi-IN';
-      recognition.start();
-      document.getElementById('replyText').innerText = "🎧 Laddu sun rahi hai... boliye!";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
       recognition.onresult = (event) => {
-        const command = event.results[0][0].transcript.toLowerCase();
-        handleCommand(command);
+        const transcript = event.results[0][0].transcript.toLowerCase().trim();
+        // Trigger when user says "laddu" or "khushi"
+        if (transcript.includes('laddu') || transcript.includes('khushi')) {
+          const cleanCmd = transcript.replace(/laddu|khushi|hey|hi/gi, '').trim();
+          if (!cleanCmd) {
+            speak("Haanji, boliye kya kaam hai?");
+          } else {
+            handleCommand(cleanCmd);
+          }
+        }
       };
+
+      recognition.onend = () => {
+        if (wakeMode && !isSpeaking) {
+          setTimeout(() => startContinuousListen(), 250);
+        }
+      };
+
+      recognition.onerror = () => {
+        if (wakeMode && !isSpeaking) {
+          setTimeout(() => startContinuousListen(), 600);
+        }
+      };
+
+      try {
+        recognition.start();
+      } catch (e) {}
     }
 
     function handleCommand(cmd) {
       if (cmd.includes('kaam') || cmd.includes('task')) {
         if (tasks.length === 0) {
-          speak("Aaj ke saare kaam poore ho chuke hain! Koi naya kaam add karein.");
+          speak("Aaj ke saare kaam poore ho chuke hain.");
         } else {
           speak("Aapke aaj ke kaam hain: " + tasks.join(", "));
         }
       } else if (cmd.includes('marketing') || cmd.includes('invest') || cmd.includes('profit')) {
         speak(
-          "Profit ke liye sabse smart investment 3 jagah karein:\n" +
-          "1. Instagram Reels aur Local Ads: Chhote budget se apne area ke customers tak pahunchein.\n" +
-          "2. WhatsApp Catalog & Follow-up: Purane customers ko offer bhej kar repeat orders lein.\n" +
-          "3. Fast-moving stock par paisa lagayein jiska margin kam se kam 25 se 35 percent ho."
+          "Profit ke liye sabse pehle chhote budget mein test karein: " +
+          "1. Local Instagram Reels aur WhatsApp follow-up se direct customers laayein. " +
+          "2. High-margin aur repeat hone wale product/service par paisa lagayein. " +
+          "3. Bina result dekhe bada stock ya heavy ad spend na karein."
         );
       } else if (cmd.includes('business') || cmd.includes('idea')) {
         speak(
-          "3 High-Profit Business Ideas:\n" +
-          "1. Local Hyperlocal Delivery ya Subscription Service (roz zaroorat ki cheezein ghar tak).\n" +
-          "2. Event & Wedding Custom Branding Products (customized bottles, gift packs).\n" +
-          "3. Local Dukaanon ke liye Social Media & WhatsApp Store Setup service."
+          "3 profitable ideas: " +
+          "1. Event aur wedding ke liye custom branded items. " +
+          "2. Local dukaanon ya rozmarra zaroorat ki fast delivery/supply. " +
+          "3. Local businesses ka Instagram aur WhatsApp order system set karke dena."
         );
       } else if (cmd.includes('3d') || cmd.includes('plan')) {
         speak(
-          "3D Growth Model samajhiye:\n" +
-          "Step 1 (Base): Ek strong product ya service tayyar karein.\n" +
-          "Step 2 (Front): Instagram aur WhatsApp se roz naye logon ko dikhayein.\n" +
-          "Step 3 (Top Profit): Jo cheez sabse zyada bike, usi mein profit reinvest karke scale karein."
+          "3D growth model mein 3 layers hoti hain: " +
+          "Pehli layer mein offer aur product clear rakhein, " +
+          "doosri layer mein roz content aur outreach se traffic laayein, " +
+          "aur teesri layer mein profit ka hissa wapas best-performing channel mein lagayein."
         );
-      } else if (cmd.startsWith('add ') || cmd.includes('jod do')) {
-        const cleanTask = cmd.replace('add ', '').replace('jod do', '').trim();
-        addTask(cleanTask);
+      } else if (cmd.includes('jod') || cmd.startsWith('add ')) {
+        const taskName = cmd.replace(/jod do|add|kaam/gi, '').trim();
+        if (taskName) addTask(taskName);
+        else speak("Kaunsa kaam add karna hai, thoda clear boliye.");
       } else {
-        speak("Ji! Main aapki Laddu hoon. Aap mujhse 'Aaj ke kaam', 'Marketing & Investment', 'New Business Ideas', ya '3D Growth Plan' pooch sakte hain.");
+        speak("Maine suna: " + cmd + ". Aap 'aaj ke kaam', 'marketing', 'business idea', ya '3d plan' pooch sakte hain.");
       }
     }
 
