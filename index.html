@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khushi (Laddu) - Personal AI Agent</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #38bdf8;
+    }
+    .header p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    /* 3D Hologram Core */
+    .holo-box {
+      perspective: 800px;
+      margin: 15px 0;
+    }
+    .cube {
+      width: 110px;
+      height: 110px;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: spin 8s infinite linear;
+    }
+    .face {
+      position: absolute;
+      width: 110px;
+      height: 110px;
+      border: 2px solid #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #e0f2fe;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+    }
+    .front  { transform: rotateY(0deg) translateZ(55px); }
+    .back   { transform: rotateY(180deg) translateZ(55px); }
+    .right  { transform: rotateY(90deg) translateZ(55px); }
+    .left   { transform: rotateY(-90deg) translateZ(55px); }
+    .top    { transform: rotateX(90deg) translateZ(55px); }
+    .bottom { transform: rotateX(-90deg) translateZ(55px); }
+    @keyframes spin {
+      from { transform: rotateX(20deg) rotateY(0deg); }
+      to   { transform: rotateX(20deg) rotateY(360deg); }
+    }
+    .mic-btn {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      border: none;
+      color: white;
+      padding: 16px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(236, 72, 153, 0.6);
+      margin: 10px 0;
+    }
+    .mic-btn:active {
+      transform: scale(0.96);
+    }
+    .quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    .quick-btns button {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #334155;
+      padding: 8px 12px;
+      border-radius: 12px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 15px;
+      margin-top: 12px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #f472b6;
+    }
+    #replyText {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #f1f5f9;
+      white-space: pre-line;
+    }
+    .task-input {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .task-input input {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: white;
+    }
+    .task-input button {
+      background: #38bdf8;
+      color: #020617;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    ul {
+      padding-left: 18px;
+      margin: 8px 0 0;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>✨ Khushi (Laddu) AI ✨</h1>
+    <p>Aapki Personal Business, Marketing & Daily Assistant</p>
+  </div>
+
+  <!-- 3D Model View -->
+  <div class="holo-box">
+    <div class="cube">
+      <div class="face front">IDEA</div>
+      <div class="face back">PROFIT</div>
+      <div class="face right">MARKETING</div>
+      <div class="face left">GROWTH</div>
+      <div class="face top">3D PLAN</div>
+      <div class="face bottom">KHUSHI</div>
+    </div>
+  </div>
+
+  <button class="mic-btn" onclick="startListening()">🎤 Laddu Se Baat Karein</button>
+
+  <div class="quick-btns">
+    <button onclick="handleCommand('aaj ke kaam batao')">📅 Aaj Ke Kaam</button>
+    <button onclick="handleCommand('marketing aur investment batao')">📈 Marketing & Investment</button>
+    <button onclick="handleCommand('new business ideas batao')">💡 New Business Ideas</button>
+    <button onclick="handleCommand('3d growth plan samjhao')">🧊 3D Growth Plan</button>
+  </div>
+
+  <div class="card">
+    <h3>💬 Laddu Ka Jawab:</h3>
+    <div id="replyText">Namaste! Main Khushi hoon, aapki Laddu. Mic dabakar boliye ya neeche button chuniye.</div>
+  </div>
+
+  <div class="card">
+    <h3>📝 Roz Ke Kaam (Daily Tasks):</h3>
+    <div class="task-input">
+      <input type="text" id="taskInput" placeholder="Naya kaam likhein..." />
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    let tasks = JSON.parse(localStorage.getItem('laddu_tasks')) || [
+      "Subah Instagram par 1 Reel ya Story post karna",
+      "Website ke orders aur messages check karna",
+      "Naye customers ko WhatsApp follow-up bhejna"
+    ];
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+      tasks.forEach((t, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `${t} <span style="color:#f87171;cursor:pointer;" onclick="removeTask(${i})">[Done]</span>`;
+        list.appendChild(li);
+      });
+      localStorage.setItem('laddu_tasks', JSON.stringify(tasks));
+    }
+
+    function addTask(customText) {
+      const input = document.getElementById('taskInput');
+      const val = customText || input.value.trim();
+      if (!val) return;
+      tasks.push(val);
+      input.value = '';
+      renderTasks();
+      speak("Ji, maine ye kaam aapki daily list mein jod diya hai: " + val);
+    }
+
+    function removeTask(index) {
+      tasks.splice(index, 1);
+      renderTasks();
+      speak("Shabash! Ye kaam complete ho gaya.");
+    }
+
+    // Female Voice Setup (Khushi / Laddu)
+    function speak(text) {
+      document.getElementById('replyText').innerText = text;
+      window.speechSynthesis.cancel();
+      const msg = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const femaleVoice = voices.find(v =>
+        (v.lang.includes('hi') || v.lang.includes('en-IN')) &&
+        (v.name.toLowerCase().includes('female') || v.name.toLowerCase().includes('google') || v.name.toLowerCase().includes('lekha') || v.name.toLowerCase().includes('heera'))
+      ) || voices.find(v => v.lang.includes('hi') || v.lang.includes('en-IN'));
+      if (femaleVoice) msg.voice = femaleVoice;
+      msg.pitch = 1.15; // Sweet female tone
+      msg.rate = 0.98;
+      window.speechSynthesis.speak(msg);
+    }
+
+    window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+
+    function startListening() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        speak("Aapke browser mein voice mic support nahi hai, please Google Chrome use karein.");
+        return;
+      }
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'hi-IN';
+      recognition.start();
+      document.getElementById('replyText').innerText = "🎧 Laddu sun rahi hai... boliye!";
+      recognition.onresult = (event) => {
+        const command = event.results[0][0].transcript.toLowerCase();
+        handleCommand(command);
+      };
+    }
+
+    function handleCommand(cmd) {
+      if (cmd.includes('kaam') || cmd.includes('task')) {
+        if (tasks.length === 0) {
+          speak("Aaj ke saare kaam poore ho chuke hain! Koi naya kaam add karein.");
+        } else {
+          speak("Aapke aaj ke kaam hain: " + tasks.join(", "));
+        }
+      } else if (cmd.includes('marketing') || cmd.includes('invest') || cmd.includes('profit')) {
+        speak(
+          "Profit ke liye sabse smart investment 3 jagah karein:\n" +
+          "1. Instagram Reels aur Local Ads: Chhote budget se apne area ke customers tak pahunchein.\n" +
+          "2. WhatsApp Catalog & Follow-up: Purane customers ko offer bhej kar repeat orders lein.\n" +
+          "3. Fast-moving stock par paisa lagayein jiska margin kam se kam 25 se 35 percent ho."
+        );
+      } else if (cmd.includes('business') || cmd.includes('idea')) {
+        speak(
+          "3 High-Profit Business Ideas:\n" +
+          "1. Local Hyperlocal Delivery ya Subscription Service (roz zaroorat ki cheezein ghar tak).\n" +
+          "2. Event & Wedding Custom Branding Products (customized bottles, gift packs).\n" +
+          "3. Local Dukaanon ke liye Social Media & WhatsApp Store Setup service."
+        );
+      } else if (cmd.includes('3d') || cmd.includes('plan')) {
+        speak(
+          "3D Growth Model samajhiye:\n" +
+          "Step 1 (Base): Ek strong product ya service tayyar karein.\n" +
+          "Step 2 (Front): Instagram aur WhatsApp se roz naye logon ko dikhayein.\n" +
+          "Step 3 (Top Profit): Jo cheez sabse zyada bike, usi mein profit reinvest karke scale karein."
+        );
+      } else if (cmd.startsWith('add ') || cmd.includes('jod do')) {
+        const cleanTask = cmd.replace('add ', '').replace('jod do', '').trim();
+        addTask(cleanTask);
+      } else {
+        speak("Ji! Main aapki Laddu hoon. Aap mujhse 'Aaj ke kaam', 'Marketing & Investment', 'New Business Ideas', ya '3D Growth Plan' pooch sakte hain.");
+      }
+    }
+
+    renderTasks();
+  </script>
+</body>
+</html>
