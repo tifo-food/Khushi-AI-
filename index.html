@@ -3,237 +3,322 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laddu — AI Girl Assistant</title>
+  <title>Laddu — AI Assistant</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, sans-serif;
-      background: #090d16;
+      background: radial-gradient(circle at center, #0f294a 0%, #060d1f 65%, #030712 100%);
       color: #f1f5f9;
       min-height: 100vh;
       display: flex;
-      justify-content: center;
-      padding: 18px;
-    }
-    .app {
-      width: 100%;
-      max-width: 480px;
-      display: flex;
       flex-direction: column;
-      gap: 14px;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
     }
-    .card {
-      background: #111827;
-      border: 1px solid #1f2937;
-      border-radius: 16px;
-      padding: 16px;
-    }
-    .avatar-wrap {
+
+    .container {
+      width: 100%;
+      max-width: 460px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 16px;
     }
-    .face-box {
-      width: 132px;
-      height: 132px;
+
+    /* Center AI Face + HUD Ring */
+    .hud-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hud-ring-outer {
+      position: absolute;
+      inset: 0;
       border-radius: 50%;
-      background: linear-gradient(180deg, #1e293b, #0f172a);
+      border: 2px dashed rgba(56, 189, 248, 0.55);
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.25), inset 0 0 20px rgba(56, 189, 248, 0.15);
+      animation: rotateRing 18s linear infinite;
+    }
+
+    .hud-ring-inner {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(125, 211, 252, 0.45);
+      animation: rotateRingReverse 12s linear infinite;
+    }
+
+    @keyframes rotateRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rotateRingReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .ai-face-circle {
+      position: relative;
+      width: 192px;
+      height: 192px;
+      border-radius: 50%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #1e3a5f 0%, #0b192c 100%);
       border: 2px solid #38bdf8;
       display: flex;
       align-items: center;
       justify-content: center;
-      position: relative;
-      overflow: hidden;
+      box-shadow: 0 0 30px rgba(56, 189, 248, 0.35);
     }
+
+    .speaking .ai-face-circle {
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.8);
+      border-color: #7dd3fc;
+    }
+
     .speaking .mouth {
-      animation: talk 0.25s infinite alternate;
+      animation: talkAnim 0.22s infinite alternate;
     }
-    @keyframes talk {
+
+    @keyframes talkAnim {
       from { ry: 2; }
-      to { ry: 8; }
+      to { ry: 7; }
     }
-    .title {
-      font-size: 19px;
+
+    .name-title {
+      font-size: 22px;
       font-weight: 600;
+      letter-spacing: 0.5px;
       margin: 0;
+      text-align: center;
     }
-    .sub {
-      font-size: 12px;
-      color: #94a3b8;
+
+    .status-text {
+      font-size: 13px;
+      color: #93c5fd;
+      text-align: center;
+      min-height: 18px;
     }
-    .row {
+
+    .btn-group {
       display: flex;
       gap: 10px;
-      margin-top: 10px;
+      width: 100%;
     }
+
     button {
       border: none;
-      border-radius: 10px;
-      padding: 11px 14px;
+      border-radius: 12px;
+      padding: 12px 14px;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
     }
-    .btn-main {
+
+    .btn-primary {
       flex: 1;
-      background: #2563eb;
-      color: #fff;
+      background: #0284c7;
+      color: #ffffff;
     }
-    .btn-alt {
-      background: #1e293b;
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.9);
       color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.35);
     }
-    input, textarea {
+
+    .box {
       width: 100%;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .reply {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      white-space: pre-line;
+    }
+
+    input {
+      width: 100%;
+      margin-top: 10px;
+      padding: 11px 12px;
       border-radius: 10px;
       border: 1px solid #334155;
-      background: #0b1120;
-      color: #f8fafc;
-      padding: 10px 12px;
+      background: #060d1f;
+      color: #ffffff;
       font-size: 13px;
-      margin-top: 8px;
     }
+
     pre {
-      background: #060913;
+      margin-top: 10px;
+      background: #040814;
       border: 1px solid #1e293b;
       border-radius: 10px;
       padding: 10px;
       font-size: 12px;
-      overflow-x: auto;
       color: #cbd5e1;
       white-space: pre-wrap;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="card avatar-wrap" id="avatarWrap">
-      <div class="face-box">
-        <!-- Simple AI Girl Face SVG -->
-        <svg width="116" height="116" viewBox="0 0 120 120">
-          <!-- Hair back -->
-          <path d="M24 58 C24 22, 96 22, 96 58 L102 104 L18 104 Z" fill="#1e1b4b" />
+  <div class="container" id="stageContainer">
+    <div class="hud-stage">
+      <div class="hud-ring-outer"></div>
+      <div class="hud-ring-inner"></div>
+      <div class="ai-face-circle">
+        <!-- Stylized AI Girl Face -->
+        <svg width="176" height="176" viewBox="0 0 180 180">
+          <!-- Back Hair -->
+          <path d="M36 86 C36 32, 144 32, 144 86 L154 162 L26 162 Z" fill="#0f172a" />
+          <!-- Neck & Shoulders -->
+          <rect x="76" y="114" width="28" height="28" rx="8" fill="#e2b49a" />
+          <path d="M34 168 C42 138, 138 138, 146 168 Z" fill="#1e293b" />
           <!-- Face -->
-          <ellipse cx="60" cy="62" rx="28" ry="33" fill="#fed7aa" />
-          <!-- Bangs -->
-          <path d="M32 52 C38 30, 82 30, 88 52 C76 42, 44 42, 32 52 Z" fill="#1e1b4b" />
+          <ellipse cx="90" cy="88" rx="38" ry="46" fill="#f1c6ad" />
+          <!-- Hair Bangs -->
+          <path d="M52 74 C60 40, 120 40, 128 74 C112 58, 68 58, 52 74 Z" fill="#0f172a" />
+          <!-- Eyebrows -->
+          <path d="M64 76 Q73 71 81 76" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" />
+          <path d="M99 76 Q107 71 116 76" stroke="#1e293b" stroke-width="2.2" fill="none" stroke-linecap="round" />
           <!-- Eyes -->
-          <ellipse cx="48" cy="60" rx="4" ry="5" fill="#0f172a" />
-          <ellipse cx="72" cy="60" rx="4" ry="5" fill="#0f172a" />
-          <circle cx="49" cy="58.5" r="1.4" fill="#fff" />
-          <circle cx="73" cy="58.5" r="1.4" fill="#fff" />
-          <!-- Bindi -->
-          <circle cx="60" cy="51" r="2.2" fill="#e11d48" />
-          <!-- Mouth -->
-          <ellipse class="mouth" cx="60" cy="76" rx="6" ry="3" fill="#be123c" />
+          <ellipse cx="73" cy="85" rx="5.5" ry="6.5" fill="#0f172a" />
+          <ellipse cx="107" cy="85" rx="5.5" ry="6.5" fill="#0f172a" />
+          <circle cx="74.5" cy="83" r="1.8" fill="#ffffff" />
+          <circle cx="108.5" cy="83" r="1.8" fill="#ffffff" />
+          <!-- Nose & Lips -->
+          <path d="M90 86 L88 99 L93 100" stroke="#c48f74" stroke-width="1.8" fill="none" stroke-linecap="round" />
+          <ellipse class="mouth" cx="90" cy="112" rx="8" ry="3.5" fill="#be185d" />
         </svg>
-      </div>
-      <h1 class="title">Laddu</h1>
-      <div class="sub" id="voiceStatus">Indian Girl Voice Ready</div>
-      <div class="row" style="width:100%;">
-        <button class="btn-main" onclick="listenCmd()">Bol kar kahein</button>
-        <button class="btn-alt" onclick="nextIndianVoice()">Voice badlein</button>
       </div>
     </div>
 
-    <div class="card">
-      <div class="sub">Koi bhi cheez / plan / feature boliye ya likhiye:</div>
-      <input id="reqInput" placeholder="Jaise: Mere water business ka 3D plan aur landing page banao" />
-      <div class="row">
-        <button class="btn-main" onclick="generatePlanAndCode()">Plan + 3D Model + Code Banayein</button>
+    <h1 class="name-title">Laddu</h1>
+    <div class="status-text" id="statusText">Ready</div>
+
+    <div class="btn-group">
+      <button class="btn-primary" onclick="startListen()">Bol kar kahein</button>
+      <button class="btn-secondary" onclick="changeVoice()">Voice badlein</button>
+    </div>
+
+    <div class="box">
+      <div class="reply" id="replyText">Boliye, aaj kis cheez ka plan, idea ya kaam chahiye?</div>
+      <input id="cmdInput" placeholder="Yahan likh kar bhi pooch sakte hain..." />
+      <div class="btn-group">
+        <button class="btn-primary" onclick="runInput()">3D Plan + Code Banayein</button>
       </div>
-      <div id="planText" style="margin-top:12px; font-size:13px; line-height:1.5;"></div>
-      <pre id="codeOut">// Yahan aapke request ke hisaab se starter code/template aayega</pre>
+      <pre id="codeBox">// Yahan aapke topic ka 3D plan aur starter code dikhega</pre>
     </div>
   </div>
 
   <script>
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    let indianVoices = [];
-    let vIndex = 0;
+    let voices = [];
+    let vIdx = 0;
 
-    function loadIndianVoices() {
-      const all = window.speechSynthesis.getVoices() || [];
-      const filtered = all.filter(v =>
-        v.lang.toLowerCase().includes("hi") ||
-        v.lang.toLowerCase().includes("en-in") ||
-        v.name.toLowerCase().includes("india") ||
-        v.name.toLowerCase().includes("lekha") ||
-        v.name.toLowerCase().includes("heera") ||
-        v.name.toLowerCase().includes("aditi")
-      );
-      indianVoices = filtered.length ? filtered : all;
+    function loadVoices() {
+      const list = window.speechSynthesis.getVoices() || [];
+      voices = list.sort((a, b) => {
+        const scoreA = (a.lang.toLowerCase().includes("hi") || a.lang.toLowerCase().includes("en-in") ? 5 : 0) +
+                       (a.name.toLowerCase().includes("female") ? 3 : 0);
+        const scoreB = (b.lang.toLowerCase().includes("hi") || b.lang.toLowerCase().includes("en-in") ? 5 : 0) +
+                       (b.name.toLowerCase().includes("female") ? 3 : 0);
+        return scoreB - scoreA;
+      });
     }
-    window.speechSynthesis.onvoiceschanged = loadIndianVoices;
-    loadIndianVoices();
 
-    function nextIndianVoice() {
-      loadIndianVoices();
-      if (!indianVoices.length) return;
-      vIndex = (vIndex + 1) % indianVoices.length;
-      const v = indianVoices[vIndex];
-      document.getElementById("voiceStatus").innerText = "Voice: " + v.name + " (" + v.lang + ")";
-      speak("Namaste, main Laddu hoon. Ab ye awaaz kaisi lag rahi hai?");
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+
+    function changeVoice() {
+      loadVoices();
+      if (!voices.length) return;
+      vIdx = (vIdx + 1) % voices.length;
+      const v = voices[vIdx];
+      document.getElementById("statusText").innerText = "Voice: " + v.name;
+      speak("Ab maine voice badal di hai.");
     }
 
     function speak(text) {
-      loadIndianVoices();
+      document.getElementById("replyText").innerText = text;
+      loadVoices();
       window.speechSynthesis.cancel();
-      const wrap = document.getElementById("avatarWrap");
-      wrap.classList.add("speaking");
+
+      const container = document.getElementById("stageContainer");
+      container.classList.add("speaking");
 
       const utter = new SpeechSynthesisUtterance(text);
-      if (indianVoices.length) utter.voice = indianVoices[vIndex];
-      utter.pitch = 1.02;
-      utter.rate = 0.98;
+      if (voices.length) utter.voice = voices[vIdx];
+      utter.pitch = 1.0;
+      utter.rate = 1.0;
 
-      utter.onend = () => wrap.classList.remove("speaking");
-      utter.onerror = () => wrap.classList.remove("speaking");
+      utter.onend = () => container.classList.remove("speaking");
+      utter.onerror = () => container.classList.remove("speaking");
 
       window.speechSynthesis.speak(utter);
     }
 
-    function listenCmd() {
+    function startListen() {
       if (!SpeechRec) {
-        speak("Is browser mein voice input ka option nahi mil raha.");
+        speak("Is browser mein voice input supported nahi hai.");
         return;
       }
+      window.speechSynthesis.cancel();
       const rec = new SpeechRec();
       rec.lang = "hi-IN";
       rec.interimResults = false;
-      document.getElementById("voiceStatus").innerText = "Sun rahi hoon...";
+
+      document.getElementById("statusText").innerText = "Sun rahi hoon...";
       rec.onresult = (e) => {
-        const spoken = e.results[0][0].transcript;
-        document.getElementById("reqInput").value = spoken;
-        document.getElementById("voiceStatus").innerText = "Suna: " + spoken;
-        generatePlanAndCode();
+        const text = e.results[0][0].transcript;
+        document.getElementById("cmdInput").value = text;
+        document.getElementById("statusText").innerText = "Suna: " + text;
+        buildPlan(text);
       };
       rec.onerror = () => {
-        document.getElementById("voiceStatus").innerText = "Dobara bol kar try karein.";
+        document.getElementById("statusText").innerText = "Awaaz clear nahi aayi, dobara try karein.";
+      };
+      rec.onend = () => {
+        if (document.getElementById("statusText").innerText === "Sun rahi hoon...") {
+          document.getElementById("statusText").innerText = "Ready";
+        }
       };
       rec.start();
     }
 
-    function generatePlanAndCode() {
-      const topic = document.getElementById("reqInput").value.trim() || "Naya Business & Feature";
+    function runInput() {
+      const val = document.getElementById("cmdInput").value.trim() || "Naya Project";
+      buildPlan(val);
+    }
+
+    function buildPlan(topic) {
       const plan =
-        "3D Plan (" + topic + "):\n" +
-        "1. Base Layer (Foundation): Offer, target audience aur main goal clear karein.\n" +
-        "2. Mid Layer (Execution): Page/feature aur daily workflow setup karein.\n" +
-        "3. Top Layer (Growth): Users/orders laayein aur feedback se improve karein.";
+        topic + " ke liye 3D Plan:\n" +
+        "1. Base Layer: Goal, audience aur main offer tayyar karein.\n" +
+        "2. Mid Layer: Website/page aur daily kaam ka flow banayein.\n" +
+        "3. Top Layer: Marketing aur orders se growth badhayein.";
 
-      const starter =
-`<!-- Starter Module: ${topic} -->
-<section class="feature-box">
-  <h2>${topic}</h2>
+      const code =
+`<!-- ${topic} -->
+<div class="module">
+  <h3>${topic}</h3>
   <p>Step 1: Setup | Step 2: Launch | Step 3: Scale</p>
-</section>`;
+</div>`;
 
-      document.getElementById("planText").innerText = plan;
-      document.getElementById("codeOut").innerText = starter;
-      speak(topic + " ke liye 3D plan aur starter code taiyar kar diya hai.");
+      document.getElementById("codeBox").innerText = code;
+      speak(plan);
     }
   </script>
 </body>
